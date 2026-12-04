@@ -8,6 +8,8 @@ public interface RefreshTokenStorage {
 
     long saveToken(Long memberId, RefreshToken refreshToken, Duration expireDuration);
 
+    boolean rotateToken(Long memberId, String expectedTokenValue, RefreshToken newToken, Duration expireDuration);
+
     Optional<RefreshToken> findTokenBy(Long memberId);
 
     void deleteTokenBy(Long memberId);

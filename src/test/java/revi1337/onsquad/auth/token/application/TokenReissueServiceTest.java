@@ -67,7 +67,8 @@ class TokenReissueServiceTest extends ApplicationLayerTestSupport {
             softly.assertThat(savedToken).isPresent();
             softly.assertThat(savedToken.get().value()).isEqualTo(newTokenPair.refreshToken());
 
-            softly.assertThatThrownBy(() -> jsonWebTokenManager.verifyRefreshToken(oldTokenPair.refreshToken()));
+            softly.assertThatThrownBy(() -> tokenReissueService.reissue(oldTokenPair.refreshToken()))
+                    .isExactlyInstanceOf(TokenException.NotFoundRefresh.class);
         });
     }
 

@@ -370,7 +370,6 @@ Redis 가 느려지거나 Down 되어 있어도 서비스가 계속 동작하도
 - `POST /api/auth/reissue` 는 서명 검증에 더해, 서버에 저장된 회원의 Refresh Token 과 **값이 일치하는지** 확인한 뒤에만 새 토큰 쌍을 발급합니다.
 - 재발급할 때마다 Access / Refresh Token 을 모두 새로 만들고 저장된 Refresh Token 을 교체하므로, 한 번 사용한 Refresh Token 은 다시 쓸 수 없습니다. (회원당 최신 Refresh Token 1개만 유효)
 - Refresh Token 은 Redis 에만 저장합니다. Redis 장애 중에는 로그인과 재발급이 실패하고, 저장된 토큰이 유실되면 다시 로그인해야 합니다.
-- 알려진 한계: 같은 Refresh Token 으로 동시에 두 번 요청하면 둘 다 통과할 수 있습니다. (조회와 교체가 원자적이지 않음)
 
 ### 7. 요청 제한
 

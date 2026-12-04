@@ -109,10 +109,11 @@ class JsonWebTokenManagerTest {
     }
 
     @Test
-    @DisplayName("RefreshToken 검증 시, 저장소에 있는 값과 일치하면 성공한다.")
+    @DisplayName("RefreshToken 검증은 서명과 만료만 확인하므로, 저장소에 토큰이 없어도 memberId를 추출한다.")
     void verifyRefreshTokenSuccess() {
         MemberSummary summary = new MemberSummary(1L, "revi1337@gmail.com", "password", UserType.GENERAL);
         JsonWebToken issuedToken = jsonWebTokenManager.issueJsonWebToken(summary, Instant.now());
+        refreshTokenStorage.deleteTokenBy(summary.id());
 
         ClaimsParser claimsParser = jsonWebTokenManager.verifyRefreshToken(issuedToken.refreshToken());
 
@@ -120,26 +121,44 @@ class JsonWebTokenManagerTest {
     }
 
     @Test
-    @DisplayName("RefreshToken 검증 시, 저장소에 토큰이 없으면 NotFoundRefresh 예외가 발생한다.")
-    void verifyRefreshTokenFailWhenNotStored() {
+    @DisplayName("재발급 시, 제시한 RefreshToken이 저장소 값과 일치하면 새 토큰 쌍을 반환하고 저장소 값을 교체한다.")
+    void reissueJsonWebTokenSuccess() {
         MemberSummary summary = new MemberSummary(1L, "revi1337@gmail.com", "password", UserType.GENERAL);
         JsonWebToken issuedToken = jsonWebTokenManager.issueJsonWebToken(summary, Instant.now());
 
-        refreshTokenStorage.deleteTokenBy(summary.id());
+        JsonWebToken reissuedToken = jsonWebTokenManager.reissueJsonWebToken(summary, issuedToken.refreshToken(), Instant.now());
 
-        assertThatThrownBy(() -> jsonWebTokenManager.verifyRefreshToken(issuedToken.refreshToken()))
-                .isInstanceOf(TokenException.NotFoundRefresh.class);
+        assertSoftly(softly -> {
+            softly.assertThat(reissuedToken.refreshToken()).isNotEqualTo(issuedToken.refreshToken());
+            softly.assertThat(refreshTokenStorage.findTokenBy(summary.id()))
+                    .map(RefreshToken::value)
+                    .contains(reissuedToken.refreshToken());
+        });
     }
 
     @Test
-    @DisplayName("RefreshToken 검증 시, 서명은 유효하지만 저장소에 있는 값과 다르면 NotFoundRefresh 예외가 발생한다.")
-    void verifyRefreshTokenFailWhenValueMismatched() {
+    @DisplayName("재발급 시, 저장소에 토큰이 없으면 NotFoundRefresh 예외가 발생하고 저장소에 아무것도 쓰지 않는다.")
+    void reissueJsonWebTokenFailWhenNotStored() {
+        MemberSummary summary = new MemberSummary(1L, "revi1337@gmail.com", "password", UserType.GENERAL);
+        JsonWebToken issuedToken = jsonWebTokenManager.issueJsonWebToken(summary, Instant.now());
+        refreshTokenStorage.deleteTokenBy(summary.id());
+
+        assertThatThrownBy(() -> jsonWebTokenManager.reissueJsonWebToken(summary, issuedToken.refreshToken(), Instant.now()))
+                .isInstanceOf(TokenException.NotFoundRefresh.class);
+        assertThat(refreshTokenStorage.findTokenBy(summary.id())).isEmpty();
+    }
+
+    @Test
+    @DisplayName("재발급 시, 서명은 유효하지만 저장소 값과 다르면 NotFoundRefresh 예외가 발생하고 저장소 값은 바뀌지 않는다.")
+    void reissueJsonWebTokenFailWhenValueMismatched() {
         MemberSummary summary = new MemberSummary(1L, "revi1337@gmail.com", "password", UserType.GENERAL);
         JsonWebToken firstToken = jsonWebTokenManager.issueJsonWebToken(summary, Instant.now());
         JsonWebToken secondToken = jsonWebTokenManager.issueJsonWebToken(summary, Instant.now());
 
-        assertThatThrownBy(() -> jsonWebTokenManager.verifyRefreshToken(firstToken.refreshToken()))
+        assertThatThrownBy(() -> jsonWebTokenManager.reissueJsonWebToken(summary, firstToken.refreshToken(), Instant.now()))
                 .isInstanceOf(TokenException.NotFoundRefresh.class);
-        assertThat(jsonWebTokenManager.verifyRefreshToken(secondToken.refreshToken()).parseIdentity()).isEqualTo(summary.id());
+        assertThat(refreshTokenStorage.findTokenBy(summary.id()))
+                .map(RefreshToken::value)
+                .contains(secondToken.refreshToken());
     }
 }

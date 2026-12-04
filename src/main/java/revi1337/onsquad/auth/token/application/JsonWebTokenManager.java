@@ -2,10 +2,10 @@ package revi1337.onsquad.auth.token.application;
 
 import static revi1337.onsquad.auth.token.domain.error.TokenErrorCode.NOT_FOUND_REFRESH;
 
+import java.time.Duration;
 import java.time.Instant;
 import java.util.Collections;
 import java.util.Map;
-import java.util.Optional;
 import org.springframework.stereotype.Component;
 import revi1337.onsquad.auth.token.domain.error.TokenException;
 import revi1337.onsquad.auth.token.domain.model.AccessToken;
@@ -51,14 +51,20 @@ public class JsonWebTokenManager {
 
     public ClaimsParser verifyRefreshToken(String refreshTokenValue) {
         TokenAttributes tokenAttributes = tokenProperties.refreshToken().attributes();
-        ClaimsParser claimsParser = jsonWebTokenEvaluator.verifyRefreshToken(refreshTokenValue, tokenAttributes.secretKey());
-        Long memberId = claimsParser.parseIdentity();
-        Optional<RefreshToken> optionalRefreshToken = refreshTokenStorage.findTokenBy(memberId);
-        if (optionalRefreshToken.isEmpty() || !optionalRefreshToken.get().value().equals(refreshTokenValue)) {
+
+        return jsonWebTokenEvaluator.verifyRefreshToken(refreshTokenValue, tokenAttributes.secretKey());
+    }
+
+    public JsonWebToken reissueJsonWebToken(MemberSummary summary, String presentedRefreshTokenValue, Instant now) {
+        AccessToken accessToken = issueAccessToken(summary, now);
+        RefreshToken refreshToken = generateRefreshToken(summary, now);
+
+        Duration expired = tokenProperties.refreshToken().attributes().expired();
+        if (!refreshTokenStorage.rotateToken(summary.id(), presentedRefreshTokenValue, refreshToken, expired)) {
             throw new TokenException.NotFoundRefresh(NOT_FOUND_REFRESH);
         }
 
-        return claimsParser;
+        return JsonWebToken.create(accessToken, refreshToken);
     }
 
     private AccessToken issueAccessToken(MemberSummary summary, Instant now) {
@@ -72,10 +78,16 @@ public class JsonWebTokenManager {
         return jsonWebTokenProvider.generateAccessToken(ClaimsParser.ACCESS_TOKEN_SUBJECT, claims, tokenAttributes, now);
     }
 
-    private RefreshToken issueAndStoreRefreshToken(MemberSummary summary, Instant now) {
+    private RefreshToken generateRefreshToken(MemberSummary summary, Instant now) {
         TokenAttributes tokenAttributes = tokenProperties.refreshToken().attributes();
         Map<String, Long> tokenClaims = Collections.singletonMap(ClaimsParser.IDENTITY_CLAIM, summary.id());
-        RefreshToken refreshToken = jsonWebTokenProvider.generateRefreshToken(ClaimsParser.REFRESH_TOKEN_SUBJECT, tokenClaims, tokenAttributes, now);
+
+        return jsonWebTokenProvider.generateRefreshToken(ClaimsParser.REFRESH_TOKEN_SUBJECT, tokenClaims, tokenAttributes, now);
+    }
+
+    private RefreshToken issueAndStoreRefreshToken(MemberSummary summary, Instant now) {
+        TokenAttributes tokenAttributes = tokenProperties.refreshToken().attributes();
+        RefreshToken refreshToken = generateRefreshToken(summary, now);
         refreshTokenStorage.saveToken(summary.id(), refreshToken, tokenAttributes.expired());
 
         return refreshToken;

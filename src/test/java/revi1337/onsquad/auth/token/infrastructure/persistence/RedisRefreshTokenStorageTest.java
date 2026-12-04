@@ -7,6 +7,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.Date;
 import java.util.Optional;
+import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -124,6 +125,71 @@ class RedisRefreshTokenStorageTest {
                 softly.assertThat(stringRedisTemplate.hasKey("onsquad:refresh-token:user:2")).isFalse();
                 softly.assertThat(stringRedisTemplate.hasKey("onsquad:other:key")).isTrue();
             });
+        }
+    }
+
+    @Nested
+    @DisplayName("리프레시 토큰 교체(CAS)")
+    class RotateToken {
+
+        private final String key = "onsquad:refresh-token:user:" + memberId;
+
+        @Test
+        @DisplayName("저장된 값이 expected와 같으면 true를 반환하고 값이 새 토큰으로 교체된다.")
+        void rotatesWhenExpectedMatches() {
+            refreshTokenStorage.saveToken(memberId, refreshToken("old-token", Duration.ofMinutes(5)), Duration.ofMinutes(5));
+            RefreshToken newToken = refreshToken("new-token", Duration.ofDays(1));
+
+            boolean rotated = refreshTokenStorage.rotateToken(memberId, "old-token", newToken, Duration.ofDays(1));
+
+            assertSoftly(softly -> {
+                softly.assertThat(rotated).isTrue();
+                softly.assertThat(stringRedisTemplate.opsForValue().get(key)).isEqualTo("new-token");
+            });
+        }
+
+        @Test
+        @DisplayName("교체에 성공하면 TTL 이 전달한 expireDuration 근처로 다시 설정된다.")
+        void resetsTtlWhenRotated() {
+            refreshTokenStorage.saveToken(memberId, refreshToken("old-token", Duration.ofSeconds(30)), Duration.ofSeconds(30));
+            Duration newExpire = Duration.ofHours(1);
+
+            refreshTokenStorage.rotateToken(memberId, "old-token", refreshToken("new-token", newExpire), newExpire);
+
+            Long ttlMillis = stringRedisTemplate.getExpire(key, TimeUnit.MILLISECONDS);
+            assertThat(ttlMillis)
+                    .isGreaterThan(newExpire.toMillis() - 10_000)
+                    .isLessThanOrEqualTo(newExpire.toMillis());
+        }
+
+        @Test
+        @DisplayName("저장된 값이 expected와 다르면 false를 반환하고 기존 값과 TTL 이 유지된다.")
+        void keepsValueWhenExpectedMismatched() {
+            Duration originalExpire = Duration.ofSeconds(30);
+            refreshTokenStorage.saveToken(memberId, refreshToken("stored-token", originalExpire), originalExpire);
+
+            boolean rotated = refreshTokenStorage.rotateToken(memberId, "stale-token", refreshToken("new-token", Duration.ofDays(1)), Duration.ofDays(1));
+
+            assertSoftly(softly -> {
+                softly.assertThat(rotated).isFalse();
+                softly.assertThat(stringRedisTemplate.opsForValue().get(key)).isEqualTo("stored-token");
+                softly.assertThat(stringRedisTemplate.getExpire(key, TimeUnit.MILLISECONDS)).isLessThanOrEqualTo(originalExpire.toMillis());
+            });
+        }
+
+        @Test
+        @DisplayName("키가 없으면 false를 반환하고 아무것도 저장되지 않는다.")
+        void doesNothingWhenKeyAbsent() {
+            boolean rotated = refreshTokenStorage.rotateToken(memberId, "old-token", refreshToken("new-token", Duration.ofDays(1)), Duration.ofDays(1));
+
+            assertSoftly(softly -> {
+                softly.assertThat(rotated).isFalse();
+                softly.assertThat(stringRedisTemplate.hasKey(key)).isFalse();
+            });
+        }
+
+        private RefreshToken refreshToken(String value, Duration expire) {
+            return new RefreshToken(memberId, value, new Date(Instant.now().plus(expire).toEpochMilli()));
         }
     }
 }

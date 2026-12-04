@@ -116,6 +116,116 @@ class RdbRefreshTokenStorageTest {
     }
 
     @Nested
+    @DisplayName("리프레시 토큰 교체 (CAS)")
+    class RotateToken {
+
+        @Test
+        @DisplayName("저장된 값이 expected와 같고 만료 전이면 true를 반환하고 새 토큰으로 교체된다.")
+        void rotateWhenExpectedMatchesAndNotExpired() {
+            Date oldExpiredAt = new Date(Instant.now().plus(Duration.ofHours(1)).toEpochMilli());
+            Date newExpiredAt = new Date(Instant.now().plus(Duration.ofDays(1)).toEpochMilli());
+            refreshTokenStorage.saveToken(memberId, new RefreshToken(memberId, "old-token", oldExpiredAt), Duration.ofHours(1));
+
+            boolean rotated = refreshTokenStorage.rotateToken(
+                    memberId, "old-token", new RefreshToken(memberId, "new-token", newExpiredAt), Duration.ofDays(1)
+            );
+
+            Optional<RefreshToken> result = refreshTokenStorage.findTokenBy(memberId);
+            assertSoftly(softly -> {
+                softly.assertThat(rotated).isTrue();
+                softly.assertThat(result).isPresent();
+                softly.assertThat(result.get().value()).isEqualTo("new-token");
+                softly.assertThat(result.get().expiredAt().getTime()).isEqualTo(newExpiredAt.getTime());
+            });
+        }
+
+        @Test
+        @DisplayName("저장된 값이 expected와 다르면 false를 반환하고 기존 값이 유지된다.")
+        void returnFalseWhenExpectedDoesNotMatch() {
+            Date oldExpiredAt = new Date(Instant.now().plus(Duration.ofHours(1)).toEpochMilli());
+            Date newExpiredAt = new Date(Instant.now().plus(Duration.ofDays(1)).toEpochMilli());
+            refreshTokenStorage.saveToken(memberId, new RefreshToken(memberId, "stored-token", oldExpiredAt), Duration.ofHours(1));
+
+            boolean rotated = refreshTokenStorage.rotateToken(
+                    memberId, "stale-token", new RefreshToken(memberId, "new-token", newExpiredAt), Duration.ofDays(1)
+            );
+
+            Map<String, Object> row = jdbcTemplate.queryForMap("SELECT * FROM refresh_token WHERE member_id = ?", memberId);
+            assertSoftly(softly -> {
+                softly.assertThat(rotated).isFalse();
+                softly.assertThat(row.get("token_value")).isEqualTo("stored-token");
+                softly.assertThat(row.get("expired_at")).isEqualTo(oldExpiredAt.getTime());
+            });
+        }
+
+        @Test
+        @DisplayName("해당 회원의 행이 없으면 false를 반환하고 행이 생기지 않는다.")
+        void returnFalseWhenRowNotExists() {
+            Date newExpiredAt = new Date(Instant.now().plus(Duration.ofDays(1)).toEpochMilli());
+
+            boolean rotated = refreshTokenStorage.rotateToken(
+                    memberId, "any-token", new RefreshToken(memberId, "new-token", newExpiredAt), Duration.ofDays(1)
+            );
+
+            Integer count = jdbcTemplate.queryForObject("SELECT COUNT(*) FROM refresh_token", Integer.class);
+            assertSoftly(softly -> {
+                softly.assertThat(rotated).isFalse();
+                softly.assertThat(count).isEqualTo(0);
+            });
+        }
+
+        @Test
+        @DisplayName("저장된 토큰이 이미 만료되었으면 값이 같아도 false를 반환하고 교체되지 않는다.")
+        void returnFalseWhenStoredTokenExpired() {
+            Date expiredAt = new Date(Instant.now().minus(Duration.ofMinutes(1)).toEpochMilli());
+            Date newExpiredAt = new Date(Instant.now().plus(Duration.ofDays(1)).toEpochMilli());
+            refreshTokenStorage.saveToken(memberId, new RefreshToken(memberId, "expired-token", expiredAt), Duration.ofMinutes(-1));
+
+            boolean rotated = refreshTokenStorage.rotateToken(
+                    memberId, "expired-token", new RefreshToken(memberId, "new-token", newExpiredAt), Duration.ofDays(1)
+            );
+
+            Map<String, Object> row = jdbcTemplate.queryForMap("SELECT * FROM refresh_token WHERE member_id = ?", memberId);
+            assertSoftly(softly -> {
+                softly.assertThat(rotated).isFalse();
+                softly.assertThat(row.get("token_value")).isEqualTo("expired-token");
+                softly.assertThat(row.get("expired_at")).isEqualTo(expiredAt.getTime());
+            });
+        }
+
+        @Test
+        @DisplayName("[경계] 새 토큰의 value가 기존과 같고 expired_at만 다르면 matched rows 기준으로 true를 반환한다.")
+        void returnTrueWhenOnlyExpiredAtChanges() {
+            Date oldExpiredAt = new Date(Instant.now().plus(Duration.ofHours(1)).toEpochMilli());
+            Date newExpiredAt = new Date(Instant.now().plus(Duration.ofDays(1)).toEpochMilli());
+            refreshTokenStorage.saveToken(memberId, new RefreshToken(memberId, "same-token", oldExpiredAt), Duration.ofHours(1));
+
+            boolean rotated = refreshTokenStorage.rotateToken(
+                    memberId, "same-token", new RefreshToken(memberId, "same-token", newExpiredAt), Duration.ofDays(1)
+            );
+
+            Long storedExpiredAt = jdbcTemplate.queryForObject("SELECT expired_at FROM refresh_token WHERE member_id = ?", Long.class, memberId);
+            assertSoftly(softly -> {
+                softly.assertThat(rotated).isTrue();
+                softly.assertThat(storedExpiredAt).isEqualTo(newExpiredAt.getTime());
+            });
+        }
+
+        @Test
+        @DisplayName("[경계] 새 토큰의 value와 expired_at이 모두 기존과 같아도 Connector/J 기본값(matched rows)에 의해 true를 반환한다.")
+        void returnTrueWhenNothingChanges() {
+            Date expiredAt = new Date(Instant.now().plus(Duration.ofHours(1)).toEpochMilli());
+            refreshTokenStorage.saveToken(memberId, new RefreshToken(memberId, "same-token", expiredAt), Duration.ofHours(1));
+
+            boolean rotated = refreshTokenStorage.rotateToken(
+                    memberId, "same-token", new RefreshToken(memberId, "same-token", expiredAt), Duration.ofHours(1)
+            );
+
+            assertThat(rotated).isTrue();
+        }
+    }
+
+    @Nested
     @DisplayName("리프레시 토큰 삭제")
     class DeleteTokens {
 

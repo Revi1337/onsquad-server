@@ -36,6 +36,24 @@ public class RdbRefreshTokenStorage implements RefreshTokenStorage {
     }
 
     @Override
+    public boolean rotateToken(Long memberId, String expectedTokenValue, RefreshToken newToken, Duration expireDuration) {
+        String sql = """
+                UPDATE refresh_token \
+                SET token_value = :newValue, expired_at = :expiredAt \
+                WHERE member_id = :memberId AND token_value = :expectedValue AND expired_at > :now \
+                """;
+
+        MapSqlParameterSource params = new MapSqlParameterSource()
+                .addValue("newValue", newToken.value())
+                .addValue("expiredAt", newToken.expiredAt().getTime())
+                .addValue("memberId", memberId)
+                .addValue("expectedValue", expectedTokenValue)
+                .addValue("now", Instant.now().toEpochMilli());
+
+        return jdbcTemplate.update(sql, params) == 1;
+    }
+
+    @Override
     public Optional<RefreshToken> findTokenBy(Long memberId) {
         String sql = "SELECT member_id, token_value, expired_at FROM refresh_token WHERE member_id = :memberId AND expired_at > :now";
 

@@ -18,15 +18,8 @@ public class TokenReissueService {
 
     public JsonWebToken reissue(String refreshToken) {
         ClaimsParser claimsParser = jsonWebTokenManager.verifyRefreshToken(refreshToken);
-        Long memberId = claimsParser.parseIdentity();
+        Member member = memberAccessor.getById(claimsParser.parseIdentity());
 
-        return generateAndStoreNewTokenPair(memberId);
-    }
-
-    private JsonWebToken generateAndStoreNewTokenPair(Long memberId) {
-        Member member = memberAccessor.getById(memberId);
-        Instant now = Instant.now();
-
-        return jsonWebTokenManager.issueJsonWebToken(MemberSummary.from(member), now);
+        return jsonWebTokenManager.reissueJsonWebToken(MemberSummary.from(member), refreshToken, Instant.now());
     }
 }
