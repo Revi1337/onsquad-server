@@ -3,6 +3,7 @@ package revi1337.onsquad.auth.token.infrastructure.persistence;
 import java.time.Duration;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Primary;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Component;
 import revi1337.onsquad.auth.token.application.RefreshTokenStorage;
@@ -11,6 +12,7 @@ import revi1337.onsquad.common.constant.CacheConst.CacheFormat;
 import revi1337.onsquad.common.constant.Sign;
 import revi1337.onsquad.infrastructure.storage.redis.RedisCacheEvictor;
 
+@Primary
 @Component
 @RequiredArgsConstructor
 public class RedisRefreshTokenStorage implements RefreshTokenStorage {

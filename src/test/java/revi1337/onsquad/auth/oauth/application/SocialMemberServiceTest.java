@@ -12,7 +12,7 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import revi1337.onsquad.auth.oauth.infrastructure.google.GoogleOAuth2UserProfile;
 import revi1337.onsquad.auth.oauth.infrastructure.kakao.KakaoOAuth2UserProfile;
 import revi1337.onsquad.auth.token.domain.model.JsonWebToken;
-import revi1337.onsquad.auth.token.infrastructure.persistence.ResilientRefreshTokenStorage;
+import revi1337.onsquad.auth.token.infrastructure.persistence.RedisRefreshTokenStorage;
 import revi1337.onsquad.common.ApplicationLayerTestSupport;
 import revi1337.onsquad.member.domain.entity.Member;
 import revi1337.onsquad.member.domain.repository.MemberJpaRepository;
@@ -22,7 +22,7 @@ import revi1337.onsquad.member.domain.vo.UserType;
 class SocialMemberServiceTest extends ApplicationLayerTestSupport {
 
     @MockBean
-    private ResilientRefreshTokenStorage refreshTokenStorage;
+    private RedisRefreshTokenStorage refreshTokenStorage;
 
     @Autowired
     private MemberJpaRepository memberRepository;
