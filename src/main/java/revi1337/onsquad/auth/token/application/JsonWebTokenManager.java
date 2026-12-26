@@ -14,7 +14,7 @@ import revi1337.onsquad.auth.token.domain.model.JsonWebToken;
 import revi1337.onsquad.auth.token.domain.model.RefreshToken;
 import revi1337.onsquad.auth.token.infrastructure.TokenProperties;
 import revi1337.onsquad.auth.token.infrastructure.TokenProperties.TokenAttributes;
-import revi1337.onsquad.member.application.dto.MemberSummary;
+import revi1337.onsquad.member.domain.model.MemberSummary;
 
 @Component
 public class JsonWebTokenManager {

@@ -2,7 +2,7 @@ package revi1337.onsquad.crew_request.application.response;
 
 import java.time.LocalDateTime;
 import revi1337.onsquad.crew_request.domain.entity.CrewRequest;
-import revi1337.onsquad.member.application.dto.response.SimpleMemberResponse;
+import revi1337.onsquad.member.application.response.SimpleMemberResponse;
 
 public record CrewRequestResponse(
         Long id,

@@ -12,8 +12,8 @@ import revi1337.onsquad.auth.support.CurrentMember;
 import revi1337.onsquad.common.dto.RestResponse;
 import revi1337.onsquad.common.presentation.support.AdaptivePageable;
 import revi1337.onsquad.crew.application.CrewMainService;
-import revi1337.onsquad.crew.application.dto.response.CrewMainResponse;
-import revi1337.onsquad.crew.application.dto.response.CrewManageResponse;
+import revi1337.onsquad.crew.application.response.CrewMainResponse;
+import revi1337.onsquad.crew.application.response.CrewManageResponse;
 
 @RestController
 @RequestMapping("/api")

@@ -12,7 +12,7 @@ import org.springframework.cache.CacheManager;
 import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
-import revi1337.onsquad.announce.application.dto.response.AnnounceResponse;
+import revi1337.onsquad.announce.application.response.AnnounceResponse;
 import revi1337.onsquad.announce.domain.entity.Announce;
 import revi1337.onsquad.announce.domain.error.AnnounceBusinessException;
 import revi1337.onsquad.announce.domain.error.AnnounceErrorCode;

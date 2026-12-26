@@ -54,15 +54,13 @@ import revi1337.onsquad.common.dto.DuplicateResponse;
 import revi1337.onsquad.common.dto.PageResponse;
 import revi1337.onsquad.crew.application.CrewCommandServiceFacade;
 import revi1337.onsquad.crew.application.CrewQueryService;
-import revi1337.onsquad.crew.application.dto.CrewCreateDto;
-import revi1337.onsquad.crew.application.dto.CrewUpdateDto;
-import revi1337.onsquad.crew.application.dto.response.CrewResponse;
-import revi1337.onsquad.crew.application.dto.response.CrewStates;
-import revi1337.onsquad.crew.application.dto.response.CrewWithParticipantStateResponse;
-import revi1337.onsquad.crew.presentation.request.CrewCreateRequest;
-import revi1337.onsquad.crew.presentation.request.CrewUpdateRequest;
+import revi1337.onsquad.crew.application.request.CrewCreateRequest;
+import revi1337.onsquad.crew.application.request.CrewUpdateRequest;
+import revi1337.onsquad.crew.application.response.CrewResponse;
+import revi1337.onsquad.crew.application.response.CrewStates;
+import revi1337.onsquad.crew.application.response.CrewWithParticipantStateResponse;
 import revi1337.onsquad.hashtag.domain.HashtagType;
-import revi1337.onsquad.member.application.dto.response.SimpleMemberResponse;
+import revi1337.onsquad.member.application.response.SimpleMemberResponse;
 import revi1337.onsquad.member.domain.vo.Mbti;
 
 @WebMvcTest(CrewController.class)
@@ -116,7 +114,7 @@ class CrewControllerTest extends PresentationLayerTestSupport {
             );
             MockMultipartFile jsonPart = jsonMuliPart("request", "request", objectMapper.writeValueAsString(request));
             MockMultipartFile filePart = pngMuliPart("file", "dummy.png", PNG_BYTES);
-            doNothing().when(commandServiceFacade).newCrew(anyLong(), any(CrewCreateDto.class), any(MultipartFile.class));
+            doNothing().when(commandServiceFacade).newCrew(anyLong(), any(CrewCreateRequest.class), any(MultipartFile.class));
 
             mockMvc.perform(multipart("/api/crews")
                             .file(jsonPart)
@@ -303,7 +301,7 @@ class CrewControllerTest extends PresentationLayerTestSupport {
                     List.of(HashtagType.ESCAPE),
                     "https://changed-kakao-link"
             );
-            doNothing().when(commandServiceFacade).updateCrew(any(), eq(crewId), any(CrewUpdateDto.class));
+            doNothing().when(commandServiceFacade).updateCrew(any(), eq(crewId), any(CrewUpdateRequest.class));
 
             mockMvc.perform(put("/api/crews/{crewId}", 1L)
                             .content(objectMapper.writeValueAsString(request))

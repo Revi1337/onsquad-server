@@ -15,8 +15,8 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.event.ApplicationEvents;
-import revi1337.onsquad.announce.application.dto.AnnounceCreateDto;
-import revi1337.onsquad.announce.application.dto.AnnounceUpdateDto;
+import revi1337.onsquad.announce.application.request.AnnounceCreateRequest;
+import revi1337.onsquad.announce.application.request.AnnounceUpdateRequest;
 import revi1337.onsquad.announce.domain.entity.Announce;
 import revi1337.onsquad.announce.domain.error.AnnounceErrorCode;
 import revi1337.onsquad.announce.domain.event.AnnounceCreateEvent;
@@ -59,7 +59,7 @@ class AnnounceCommandServiceTest extends ApplicationLayerTestSupport {
             Member revi = memberRepository.save(createRevi());
             Crew crew = crewRepository.save(createCrew(revi));
             clearPersistenceContext();
-            AnnounceCreateDto dto = new AnnounceCreateDto("title", "content");
+            AnnounceCreateRequest dto = new AnnounceCreateRequest("title", "content");
 
             announceCommandService.newAnnounce(revi.getId(), crew.getId(), dto);
 
@@ -79,7 +79,7 @@ class AnnounceCommandServiceTest extends ApplicationLayerTestSupport {
             crew.addCrewMember(createGeneralCrewMember(crew, andong));
             Crew savedCrew = crewRepository.save(crew);
             clearPersistenceContext();
-            AnnounceCreateDto dto = new AnnounceCreateDto("title", "content");
+            AnnounceCreateRequest dto = new AnnounceCreateRequest("title", "content");
 
             assertThatThrownBy(() -> announceCommandService.newAnnounce(andong.getId(), savedCrew.getId(), dto))
                     .hasMessage(AnnounceErrorCode.INSUFFICIENT_CREATE_AUTHORITY.getDescription());
@@ -97,7 +97,7 @@ class AnnounceCommandServiceTest extends ApplicationLayerTestSupport {
             Crew crew = crewRepository.save(createCrew(revi));
             Announce announce = announceRepository.save(createCrewAnnounce(crew, revi));
             clearPersistenceContext();
-            AnnounceUpdateDto dto = new AnnounceUpdateDto("update-title", "update-content");
+            AnnounceUpdateRequest dto = new AnnounceUpdateRequest("update-title", "update-content");
 
             announceCommandService.updateAnnounce(revi.getId(), crew.getId(), announce.getId(), dto);
 
@@ -118,7 +118,7 @@ class AnnounceCommandServiceTest extends ApplicationLayerTestSupport {
             Announce announce = announceRepository.save(createCrewAnnounce(crew1, revi));
             Crew crew2 = crewRepository.save(createCrew(andong));
             clearPersistenceContext();
-            AnnounceUpdateDto dto = new AnnounceUpdateDto("update-title", "update-content");
+            AnnounceUpdateRequest dto = new AnnounceUpdateRequest("update-title", "update-content");
 
             assertThatThrownBy(() -> announceCommandService
                     .updateAnnounce(revi.getId(), crew2.getId(), announce.getId(), dto))
@@ -135,7 +135,7 @@ class AnnounceCommandServiceTest extends ApplicationLayerTestSupport {
             Crew savedCrew = crewRepository.save(crew);
             Announce announce = announceRepository.save(createCrewAnnounce(savedCrew, revi));
             clearPersistenceContext();
-            AnnounceUpdateDto dto = new AnnounceUpdateDto("update-title", "update-content");
+            AnnounceUpdateRequest dto = new AnnounceUpdateRequest("update-title", "update-content");
 
             assertThatThrownBy(() -> announceCommandService
                     .updateAnnounce(andong.getId(), savedCrew.getId(), announce.getId(), dto))
@@ -152,7 +152,7 @@ class AnnounceCommandServiceTest extends ApplicationLayerTestSupport {
             Crew savedCrew = crewRepository.save(crew);
             Announce announce = announceRepository.save(createCrewAnnounce(savedCrew, revi));
             clearPersistenceContext();
-            AnnounceUpdateDto dto = new AnnounceUpdateDto("update-title", "update-content");
+            AnnounceUpdateRequest dto = new AnnounceUpdateRequest("update-title", "update-content");
 
             assertThatThrownBy(() -> announceCommandService
                     .updateAnnounce(andong.getId(), savedCrew.getId(), announce.getId(), dto))
@@ -175,7 +175,7 @@ class AnnounceCommandServiceTest extends ApplicationLayerTestSupport {
             Announce announce = announceRepository.save(createCrewAnnounce(savedCrew, kwangwon));
             announceRepository.markMemberAsNull(kwangwon.getId());
             clearPersistenceContext();
-            AnnounceUpdateDto dto = new AnnounceUpdateDto("update-title", "update-content");
+            AnnounceUpdateRequest dto = new AnnounceUpdateRequest("update-title", "update-content");
 
             announceCommandService.updateAnnounce(revi.getId(), savedCrew.getId(), announce.getId(), dto);
 
@@ -223,7 +223,7 @@ class AnnounceCommandServiceTest extends ApplicationLayerTestSupport {
             clearPersistenceContext();
 
             assertThatThrownBy(() -> announceCommandService
-                    .updateAnnounce(andong.getId(), savedCrew.getId(), announce.getId(), new AnnounceUpdateDto("t", "c")))
+                    .updateAnnounce(andong.getId(), savedCrew.getId(), announce.getId(), new AnnounceUpdateRequest("t", "c")))
                     .hasMessage(AnnounceErrorCode.INSUFFICIENT_UPDATE_AUTHORITY.getDescription());
         }
 

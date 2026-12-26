@@ -18,8 +18,8 @@ import revi1337.onsquad.auth.token.domain.model.JsonWebToken;
 import revi1337.onsquad.auth.token.domain.model.RefreshToken;
 import revi1337.onsquad.common.ApplicationLayerTestSupport;
 import revi1337.onsquad.common.container.RedisTestContainerInitializer;
-import revi1337.onsquad.member.application.dto.MemberSummary;
 import revi1337.onsquad.member.domain.entity.Member;
+import revi1337.onsquad.member.domain.model.MemberSummary;
 import revi1337.onsquad.member.domain.repository.MemberJpaRepository;
 
 @ContextConfiguration(initializers = RedisTestContainerInitializer.class)

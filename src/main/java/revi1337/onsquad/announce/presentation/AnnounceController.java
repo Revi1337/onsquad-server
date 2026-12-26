@@ -15,10 +15,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import revi1337.onsquad.announce.application.AnnounceCommandService;
 import revi1337.onsquad.announce.application.AnnounceQueryService;
-import revi1337.onsquad.announce.application.dto.response.AnnounceWithPinAndModifyStateResponse;
-import revi1337.onsquad.announce.application.dto.response.AnnouncesWithWriteStateResponse;
-import revi1337.onsquad.announce.presentation.request.AnnounceCreateRequest;
-import revi1337.onsquad.announce.presentation.request.AnnounceUpdateRequest;
+import revi1337.onsquad.announce.application.request.AnnounceCreateRequest;
+import revi1337.onsquad.announce.application.request.AnnounceUpdateRequest;
+import revi1337.onsquad.announce.application.response.AnnounceWithPinAndModifyStateResponse;
+import revi1337.onsquad.announce.application.response.AnnouncesWithWriteStateResponse;
 import revi1337.onsquad.auth.support.Authenticate;
 import revi1337.onsquad.auth.support.CurrentMember;
 import revi1337.onsquad.common.dto.RestResponse;
@@ -37,7 +37,7 @@ public class AnnounceController {
             @Authenticate CurrentMember currentMember,
             @Valid @RequestBody AnnounceCreateRequest createRequest
     ) {
-        announceCommandService.newAnnounce(currentMember.id(), crewId, createRequest.toDto());
+        announceCommandService.newAnnounce(currentMember.id(), crewId, createRequest);
 
         return RestResponse.created().toResponseEntity();
     }
@@ -70,7 +70,7 @@ public class AnnounceController {
             @Valid @RequestBody AnnounceUpdateRequest updateRequest,
             @Authenticate CurrentMember currentMember
     ) {
-        announceCommandService.updateAnnounce(currentMember.id(), crewId, announceId, updateRequest.toDto());
+        announceCommandService.updateAnnounce(currentMember.id(), crewId, announceId, updateRequest);
 
         return RestResponse.ok().toResponseEntity();
     }

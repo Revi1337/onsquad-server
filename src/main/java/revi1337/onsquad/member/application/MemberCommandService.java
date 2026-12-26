@@ -7,9 +7,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import revi1337.onsquad.auth.verification.application.EmailVerificationValidator;
 import revi1337.onsquad.infrastructure.aws.s3.event.FileDeleteEvent;
-import revi1337.onsquad.member.application.dto.MemberCreateDto;
-import revi1337.onsquad.member.application.dto.MemberPasswordUpdateDto;
-import revi1337.onsquad.member.application.dto.MemberUpdateDto;
+import revi1337.onsquad.member.application.request.MemberCreateRequest;
+import revi1337.onsquad.member.application.request.MemberPasswordUpdateRequest;
+import revi1337.onsquad.member.application.request.MemberUpdateRequest;
 import revi1337.onsquad.member.domain.entity.Member;
 import revi1337.onsquad.member.domain.error.MemberBusinessException;
 import revi1337.onsquad.member.domain.error.MemberErrorCode;
@@ -28,19 +28,19 @@ public class MemberCommandService {
     private final MemberContextHandler memberContextHandler;
     private final ApplicationEventPublisher applicationEventPublisher;
 
-    public void newMember(MemberCreateDto dto) {
+    public void newMember(MemberCreateRequest dto) {
         ensureRequirements(dto);
         Member member = dto.toEntity();
         member.updatePassword(passwordEncoder.encode(dto.password()), PasswordPolicy.BCRYPT);
         memberRepository.save(member);
     }
 
-    public void updateProfile(Long memberId, MemberUpdateDto dto) {
+    public void updateProfile(Long memberId, MemberUpdateRequest dto) {
         Member member = memberAccessor.getById(memberId);
         member.updateProfile(dto.toSpec());
     }
 
-    public void updatePassword(Long memberId, MemberPasswordUpdateDto dto) {
+    public void updatePassword(Long memberId, MemberPasswordUpdateRequest dto) {
         Member member = memberAccessor.getById(memberId);
         if (!passwordEncoder.matches(dto.currentPassword(), member.getPassword().getValue())) {
             throw new MemberBusinessException.WrongPassword(MemberErrorCode.WRONG_PASSWORD);
@@ -70,7 +70,7 @@ public class MemberCommandService {
         memberContextHandler.disposeContext(member);
     }
 
-    private void ensureRequirements(MemberCreateDto dto) {
+    private void ensureRequirements(MemberCreateRequest dto) {
         emailVerificationValidator.ensureEmailVerified(dto.email());
         if (memberAccessor.checkNicknameDuplicate(dto.nickname())) {
             throw new MemberBusinessException.DuplicateNickname(MemberErrorCode.DUPLICATE_NICKNAME);

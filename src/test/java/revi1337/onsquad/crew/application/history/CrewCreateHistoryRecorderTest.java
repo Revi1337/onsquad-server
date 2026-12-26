@@ -17,7 +17,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.util.ReflectionUtils;
 import revi1337.onsquad.crew.application.CrewCommandService;
-import revi1337.onsquad.crew.application.dto.CrewCreateDto;
+import revi1337.onsquad.crew.application.request.CrewCreateRequest;
 import revi1337.onsquad.crew.domain.entity.Crew;
 import revi1337.onsquad.crew.domain.repository.CrewRepository;
 import revi1337.onsquad.history.domain.entity.HistoryEntity;
@@ -39,7 +39,7 @@ class CrewCreateHistoryRecorderTest {
     @DisplayName("CrewCommandService의 newCrew 메서드 호출에 대해 기록을 지원하는지 확인한다")
     void supports() {
         String methodName = "newCrew";
-        Method method = ReflectionUtils.findMethod(CrewCommandService.class, methodName, Long.class, CrewCreateDto.class, String.class);
+        Method method = ReflectionUtils.findMethod(CrewCommandService.class, methodName, Long.class, CrewCreateRequest.class, String.class);
 
         boolean supports = historyRecorder.supports(CrewCommandService.class, method);
 

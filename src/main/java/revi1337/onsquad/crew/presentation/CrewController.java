@@ -27,10 +27,10 @@ import revi1337.onsquad.common.dto.RestResponse;
 import revi1337.onsquad.common.presentation.support.AdaptivePageable;
 import revi1337.onsquad.crew.application.CrewCommandServiceFacade;
 import revi1337.onsquad.crew.application.CrewQueryService;
-import revi1337.onsquad.crew.application.dto.response.CrewResponse;
-import revi1337.onsquad.crew.application.dto.response.CrewWithParticipantStateResponse;
-import revi1337.onsquad.crew.presentation.request.CrewCreateRequest;
-import revi1337.onsquad.crew.presentation.request.CrewUpdateRequest;
+import revi1337.onsquad.crew.application.request.CrewCreateRequest;
+import revi1337.onsquad.crew.application.request.CrewUpdateRequest;
+import revi1337.onsquad.crew.application.response.CrewResponse;
+import revi1337.onsquad.crew.application.response.CrewWithParticipantStateResponse;
 
 @RestController
 @RequestMapping("/api/crews")
@@ -56,7 +56,7 @@ public class CrewController {
             @RequestPart(required = false) MultipartFile file,
             @Authenticate CurrentMember currentMember
     ) {
-        crewCommandServiceFacade.newCrew(currentMember.id(), request.toDto(), file);
+        crewCommandServiceFacade.newCrew(currentMember.id(), request, file);
 
         return RestResponse.created().toResponseEntity();
     }
@@ -88,7 +88,7 @@ public class CrewController {
             @Valid @RequestBody CrewUpdateRequest crewUpdateRequest,
             @Authenticate CurrentMember currentMember
     ) {
-        crewCommandServiceFacade.updateCrew(currentMember.id(), crewId, crewUpdateRequest.toDto());
+        crewCommandServiceFacade.updateCrew(currentMember.id(), crewId, crewUpdateRequest);
 
         return RestResponse.ok().toResponseEntity();
     }

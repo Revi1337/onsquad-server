@@ -5,8 +5,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import revi1337.onsquad.announce.application.dto.AnnounceCreateDto;
-import revi1337.onsquad.announce.application.dto.AnnounceUpdateDto;
+import revi1337.onsquad.announce.application.request.AnnounceCreateRequest;
+import revi1337.onsquad.announce.application.request.AnnounceUpdateRequest;
 import revi1337.onsquad.announce.domain.AnnouncePolicy;
 import revi1337.onsquad.announce.domain.entity.Announce;
 import revi1337.onsquad.announce.domain.event.AnnounceCreateEvent;
@@ -27,14 +27,14 @@ public class AnnounceCommandService {
     private final AnnounceRepository announceRepository;
     private final ApplicationEventPublisher eventPublisher;
 
-    public void newAnnounce(Long memberId, Long crewId, AnnounceCreateDto dto) {
+    public void newAnnounce(Long memberId, Long crewId, AnnounceCreateRequest dto) {
         CrewMember me = crewMemberAccessor.getByMemberIdAndCrewId(memberId, crewId);
         AnnouncePolicy.ensureWritable(me);
         announceRepository.save(dto.toEntity(me.getCrew(), me.getMember()));
         eventPublisher.publishEvent(new AnnounceCreateEvent(crewId));
     }
 
-    public void updateAnnounce(Long memberId, Long crewId, Long announceId, AnnounceUpdateDto dto) {
+    public void updateAnnounce(Long memberId, Long crewId, Long announceId, AnnounceUpdateRequest dto) {
         Announce announce = announceAccessor.getById(announceId);
         AnnouncePolicy.ensureMatchCrew(announce, crewId);
         CrewMember me = crewMemberAccessor.getByMemberIdAndCrewId(memberId, crewId);

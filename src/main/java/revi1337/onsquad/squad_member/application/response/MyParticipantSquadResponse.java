@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import revi1337.onsquad.crew.domain.model.CrewWithOwnerState;
 import revi1337.onsquad.crew_member.application.response.CrewMemberStates;
-import revi1337.onsquad.member.application.dto.response.SimpleMemberResponse;
+import revi1337.onsquad.member.application.response.SimpleMemberResponse;
 import revi1337.onsquad.squad.application.response.SimpleSquadResponse;
 import revi1337.onsquad.squad_member.domain.model.MyParticipantSquad;
 

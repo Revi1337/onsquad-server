@@ -19,8 +19,8 @@ import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.context.transaction.TestTransaction;
 import revi1337.onsquad.announce.application.AnnounceCacheService;
 import revi1337.onsquad.announce.application.AnnounceCommandService;
-import revi1337.onsquad.announce.application.dto.AnnounceCreateDto;
-import revi1337.onsquad.announce.application.dto.AnnounceUpdateDto;
+import revi1337.onsquad.announce.application.request.AnnounceCreateRequest;
+import revi1337.onsquad.announce.application.request.AnnounceUpdateRequest;
 import revi1337.onsquad.announce.domain.entity.Announce;
 import revi1337.onsquad.announce.domain.repository.AnnounceRepository;
 import revi1337.onsquad.common.config.ApplicationLayerConfiguration;
@@ -72,7 +72,7 @@ class AnnounceEventListenerTest {
         String announcesCacheKey = generateAnnounceListCacheKey(crew.getId());
         assertThat(stringRedisTemplate.hasKey(announcesCacheKey)).isTrue();
 
-        announceCommandService.newAnnounce(revi.getId(), crew.getId(), new AnnounceCreateDto("새 공지", "내용"));
+        announceCommandService.newAnnounce(revi.getId(), crew.getId(), new AnnounceCreateRequest("새 공지", "내용"));
         triggerCommit();
 
         assertThat(stringRedisTemplate.hasKey(announcesCacheKey)).isFalse();
@@ -91,7 +91,7 @@ class AnnounceEventListenerTest {
         assertThat(stringRedisTemplate.hasKey(announceCacheKey)).isTrue();
         assertThat(stringRedisTemplate.hasKey(announcesCacheKey)).isTrue();
 
-        announceCommandService.updateAnnounce(revi.getId(), crew.getId(), announce.getId(), new AnnounceUpdateDto("수정", "내용"));
+        announceCommandService.updateAnnounce(revi.getId(), crew.getId(), announce.getId(), new AnnounceUpdateRequest("수정", "내용"));
         triggerCommit();
 
         assertSoftly(softly -> {

@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import revi1337.onsquad.auth.verification.application.VerificationMailService;
+import revi1337.onsquad.auth.verification.application.request.EmailVerifyRequest;
 import revi1337.onsquad.auth.verification.application.response.EmailValidResponse;
 import revi1337.onsquad.common.dto.RestResponse;
 

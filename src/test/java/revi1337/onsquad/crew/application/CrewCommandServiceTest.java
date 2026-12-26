@@ -29,8 +29,8 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.context.event.ApplicationEvents;
 import org.springframework.test.context.jdbc.Sql;
 import revi1337.onsquad.common.ApplicationLayerTestSupport;
-import revi1337.onsquad.crew.application.dto.CrewCreateDto;
-import revi1337.onsquad.crew.application.dto.CrewUpdateDto;
+import revi1337.onsquad.crew.application.request.CrewCreateRequest;
+import revi1337.onsquad.crew.application.request.CrewUpdateRequest;
 import revi1337.onsquad.crew.domain.entity.Crew;
 import revi1337.onsquad.crew.domain.error.CrewBusinessException;
 import revi1337.onsquad.crew.domain.repository.CrewRepository;
@@ -72,7 +72,7 @@ class CrewCommandServiceTest extends ApplicationLayerTestSupport {
         @DisplayName("크루를 생성하면 크루와 해시태그가 저장된다.")
         void success() {
             Long memberId = memberRepository.save(createRevi()).getId();
-            CrewCreateDto dto = new CrewCreateDto(
+            CrewCreateRequest dto = new CrewCreateRequest(
                     CREW_NAME_VALUE,
                     CREW_INTRODUCE_VALUE,
                     CREW_DETAIL_VALUE,
@@ -97,7 +97,7 @@ class CrewCommandServiceTest extends ApplicationLayerTestSupport {
         void success() {
             Member member = memberRepository.save(createRevi());
             Crew crew = crewRepository.save(createCrew(member));
-            CrewUpdateDto dto = new CrewUpdateDto(
+            CrewUpdateRequest dto = new CrewUpdateRequest(
                     CREW_UPDATED_NAME_VALUE,
                     CREW_UPDATED_INTRODUCE_VALUE,
                     CREW_UPDATED_DETAIL_VALUE,

@@ -11,7 +11,7 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.util.ReflectionUtils;
 import revi1337.onsquad.crew.application.CrewCommandService;
-import revi1337.onsquad.crew.application.dto.CrewCreateDto;
+import revi1337.onsquad.crew.application.request.CrewCreateRequest;
 
 @ContextConfiguration(classes = HistoryCandidatesInspector.class)
 @ExtendWith(SpringExtension.class)
@@ -24,7 +24,7 @@ class HistoryCandidatesInspectorTest {
     @DisplayName("히스토리 기록 후보(Candidate) 목록에 등록된 서비스 메서드인 경우 true를 반환한다")
     void canInspect() {
         Class<CrewCommandService> clazz = CrewCommandService.class;
-        Method method = ReflectionUtils.findMethod(clazz, "newCrew", Long.class, CrewCreateDto.class, String.class);
+        Method method = ReflectionUtils.findMethod(clazz, "newCrew", Long.class, CrewCreateRequest.class, String.class);
 
         boolean canInspect = historyCandidatesInspector.canInspect(clazz, method.getName());
 

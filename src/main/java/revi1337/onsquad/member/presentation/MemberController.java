@@ -22,10 +22,10 @@ import revi1337.onsquad.common.dto.DuplicateResponse;
 import revi1337.onsquad.common.dto.RestResponse;
 import revi1337.onsquad.member.application.MemberCommandServiceFacade;
 import revi1337.onsquad.member.application.MemberQueryService;
-import revi1337.onsquad.member.application.dto.response.MemberResponse;
-import revi1337.onsquad.member.presentation.request.MemberCreateRequest;
-import revi1337.onsquad.member.presentation.request.MemberPasswordUpdateRequest;
-import revi1337.onsquad.member.presentation.request.MemberUpdateRequest;
+import revi1337.onsquad.member.application.request.MemberCreateRequest;
+import revi1337.onsquad.member.application.request.MemberPasswordUpdateRequest;
+import revi1337.onsquad.member.application.request.MemberUpdateRequest;
+import revi1337.onsquad.member.application.response.MemberResponse;
 
 @RestController
 @RequestMapping("/api/members")
@@ -57,7 +57,7 @@ public class MemberController {
     public ResponseEntity<RestResponse<Void>> newMember(
             @Valid @RequestBody MemberCreateRequest memberCreateRequest
     ) {
-        memberCommandServiceFacade.newMember(memberCreateRequest.toDto());
+        memberCommandServiceFacade.newMember(memberCreateRequest);
 
         return RestResponse.created().toResponseEntity();
     }
@@ -76,7 +76,7 @@ public class MemberController {
             @Valid @RequestBody MemberUpdateRequest request,
             @Authenticate CurrentMember currentMember
     ) {
-        memberCommandServiceFacade.updateProfile(currentMember.id(), request.toDto());
+        memberCommandServiceFacade.updateProfile(currentMember.id(), request);
 
         return RestResponse.ok().toResponseEntity();
     }
@@ -95,7 +95,7 @@ public class MemberController {
             @Valid @RequestBody MemberPasswordUpdateRequest request,
             @Authenticate CurrentMember currentMember
     ) {
-        memberCommandServiceFacade.updatePassword(currentMember.id(), request.toDto());
+        memberCommandServiceFacade.updatePassword(currentMember.id(), request);
 
         return RestResponse.ok().toResponseEntity();
     }

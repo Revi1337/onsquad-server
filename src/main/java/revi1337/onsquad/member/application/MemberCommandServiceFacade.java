@@ -5,9 +5,9 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import revi1337.onsquad.infrastructure.aws.s3.event.FileDeleteEvent;
-import revi1337.onsquad.member.application.dto.MemberCreateDto;
-import revi1337.onsquad.member.application.dto.MemberPasswordUpdateDto;
-import revi1337.onsquad.member.application.dto.MemberUpdateDto;
+import revi1337.onsquad.member.application.request.MemberCreateRequest;
+import revi1337.onsquad.member.application.request.MemberPasswordUpdateRequest;
+import revi1337.onsquad.member.application.request.MemberUpdateRequest;
 import revi1337.onsquad.member.infrastructure.MemberFileStorageManager;
 
 @Service
@@ -18,15 +18,15 @@ public class MemberCommandServiceFacade {
     private final MemberFileStorageManager fileStorageManager;
     private final ApplicationEventPublisher eventPublisher;
 
-    public void newMember(MemberCreateDto dto) {
+    public void newMember(MemberCreateRequest dto) {
         memberCommandService.newMember(dto);
     }
 
-    public void updateProfile(Long memberId, MemberUpdateDto dto) {
+    public void updateProfile(Long memberId, MemberUpdateRequest dto) {
         memberCommandService.updateProfile(memberId, dto);
     }
 
-    public void updatePassword(Long memberId, MemberPasswordUpdateDto dto) {
+    public void updatePassword(Long memberId, MemberPasswordUpdateRequest dto) {
         memberCommandService.updatePassword(memberId, dto);
     }
 

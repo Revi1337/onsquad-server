@@ -36,7 +36,7 @@ import revi1337.onsquad.common.ApplicationLayerTestSupport;
 import revi1337.onsquad.common.container.RedisTestContainerInitializer;
 import revi1337.onsquad.common.dto.PageResponse;
 import revi1337.onsquad.crew.application.CrewMainService;
-import revi1337.onsquad.crew.application.dto.response.CrewMainResponse;
+import revi1337.onsquad.crew.application.response.CrewMainResponse;
 import revi1337.onsquad.crew.domain.entity.Crew;
 import revi1337.onsquad.crew.domain.repository.CrewJpaRepository;
 import revi1337.onsquad.crew_member.domain.entity.CrewMemberFactory;

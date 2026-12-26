@@ -19,7 +19,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.web.multipart.MultipartFile;
-import revi1337.onsquad.crew.application.dto.CrewCreateDto;
+import revi1337.onsquad.crew.application.request.CrewCreateRequest;
 import revi1337.onsquad.crew.domain.error.CrewBusinessException;
 import revi1337.onsquad.crew.infrastructure.CrewFileStorageManager;
 import revi1337.onsquad.infrastructure.aws.s3.event.FileDeleteEvent;
@@ -47,7 +47,7 @@ class CrewCommandServiceFacadeTest {
         @DisplayName("이미지 파일이 없으면 S3 업로드 없이 크루를 생성한다.")
         void successWithoutImage() {
             Long memberId = 1L;
-            CrewCreateDto dto = mock(CrewCreateDto.class);
+            CrewCreateRequest dto = mock(CrewCreateRequest.class);
             MultipartFile file = mock(MultipartFile.class);
             given(file.isEmpty()).willReturn(true);
 
@@ -60,7 +60,7 @@ class CrewCommandServiceFacadeTest {
         @DisplayName("이미지 파일이 있으면 S3 업로드 후 크루를 생성한다.")
         void successWithImage() {
             Long memberId = 1L;
-            CrewCreateDto dto = mock(CrewCreateDto.class);
+            CrewCreateRequest dto = mock(CrewCreateRequest.class);
             MockMultipartFile file = new MockMultipartFile("file", "test.png", "image/png", "data".getBytes());
             String uploadedUrl = "https://s3.url/test.png";
             given(crewFileStorageManager.upload(file)).willReturn(uploadedUrl);
@@ -75,7 +75,7 @@ class CrewCommandServiceFacadeTest {
         @DisplayName("크루 생성 중 예외 발생 시 업로드된 S3 파일을 삭제하는 이벤트를 발행한다.")
         void failOnBusinessException() {
             Long memberId = 1L;
-            CrewCreateDto dto = mock(CrewCreateDto.class);
+            CrewCreateRequest dto = mock(CrewCreateRequest.class);
             MockMultipartFile file = new MockMultipartFile("file", "test.png", "image/png", "data".getBytes());
             String uploadedUrl = "https://s3.url/test.png";
             given(crewFileStorageManager.upload(file)).willReturn(uploadedUrl);
@@ -91,7 +91,7 @@ class CrewCommandServiceFacadeTest {
         @DisplayName("크루 생성 중 DB 예외가 발생해도 업로드된 S3 파일을 삭제하는 이벤트를 발행한다.")
         void publishesFileDeleteEvent_whenUnexpectedExceptionOccurs() {
             Long memberId = 1L;
-            CrewCreateDto dto = mock(CrewCreateDto.class);
+            CrewCreateRequest dto = mock(CrewCreateRequest.class);
             MockMultipartFile file = new MockMultipartFile("file", "test.png", "image/png", "data".getBytes());
             String uploadedUrl = "https://s3.url/test.png";
             given(crewFileStorageManager.upload(file)).willReturn(uploadedUrl);

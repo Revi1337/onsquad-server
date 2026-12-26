@@ -51,12 +51,11 @@ import revi1337.onsquad.common.PresentationLayerTestSupport;
 import revi1337.onsquad.common.dto.DuplicateResponse;
 import revi1337.onsquad.member.application.MemberCommandServiceFacade;
 import revi1337.onsquad.member.application.MemberQueryService;
-import revi1337.onsquad.member.application.dto.MemberCreateDto;
-import revi1337.onsquad.member.application.dto.response.MemberResponse;
+import revi1337.onsquad.member.application.request.MemberCreateRequest;
+import revi1337.onsquad.member.application.request.MemberPasswordUpdateRequest;
+import revi1337.onsquad.member.application.request.MemberUpdateRequest;
+import revi1337.onsquad.member.application.response.MemberResponse;
 import revi1337.onsquad.member.domain.vo.UserType;
-import revi1337.onsquad.member.presentation.request.MemberCreateRequest;
-import revi1337.onsquad.member.presentation.request.MemberPasswordUpdateRequest;
-import revi1337.onsquad.member.presentation.request.MemberUpdateRequest;
 
 @WebMvcTest(MemberController.class)
 class MemberControllerTest extends PresentationLayerTestSupport {
@@ -130,7 +129,7 @@ class MemberControllerTest extends PresentationLayerTestSupport {
                     REVI_ADDRESS_VALUE,
                     REVI_ADDRESS_DETAIL_VALUE
             );
-            doNothing().when(commandServiceFacade).newMember(any(MemberCreateDto.class));
+            doNothing().when(commandServiceFacade).newMember(any(MemberCreateRequest.class));
 
             mockMvc.perform(post("/api/members")
                             .content(objectMapper.writeValueAsString(request))

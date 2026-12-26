@@ -40,7 +40,7 @@ import revi1337.onsquad.auth.token.infrastructure.TokenProperties;
 import revi1337.onsquad.auth.token.infrastructure.persistence.RedisRefreshTokenStorage;
 import revi1337.onsquad.common.config.system.properties.OnsquadProperties;
 import revi1337.onsquad.common.container.RedisTestContainerInitializer;
-import revi1337.onsquad.member.application.dto.MemberSummary;
+import revi1337.onsquad.member.domain.model.MemberSummary;
 import revi1337.onsquad.member.domain.vo.UserType;
 
 @Disabled("동시성 테스트는 스레드 간 격리 문제로 인해 수동 검증 시에만 단독 실행한다. (CI/CD 에서 문제 발생 가능)")

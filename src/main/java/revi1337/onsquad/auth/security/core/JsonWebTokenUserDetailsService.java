@@ -5,7 +5,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import revi1337.onsquad.auth.support.CurrentMember;
-import revi1337.onsquad.member.application.dto.MemberSummary;
+import revi1337.onsquad.member.domain.model.MemberSummary;
 import revi1337.onsquad.member.domain.repository.MemberRepository;
 import revi1337.onsquad.member.domain.vo.Email;
 

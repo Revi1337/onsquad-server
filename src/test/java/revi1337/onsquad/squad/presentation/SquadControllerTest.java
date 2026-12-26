@@ -35,16 +35,16 @@ import org.springframework.data.domain.Pageable;
 import revi1337.onsquad.category.domain.vo.CategoryType;
 import revi1337.onsquad.common.PresentationLayerTestSupport;
 import revi1337.onsquad.common.dto.PageResponse;
-import revi1337.onsquad.member.application.dto.response.SimpleMemberResponse;
+import revi1337.onsquad.member.application.response.SimpleMemberResponse;
 import revi1337.onsquad.member.domain.vo.Mbti;
 import revi1337.onsquad.squad.application.SquadCommandService;
 import revi1337.onsquad.squad.application.SquadQueryService;
+import revi1337.onsquad.squad.application.request.SquadCreateRequest;
 import revi1337.onsquad.squad.application.response.SquadResponse;
 import revi1337.onsquad.squad.application.response.SquadStates;
 import revi1337.onsquad.squad.application.response.SquadWithLeaderStateResponse;
 import revi1337.onsquad.squad.application.response.SquadWithStatesResponse;
 import revi1337.onsquad.squad.domain.model.SquadCreateSpec;
-import revi1337.onsquad.squad.presentation.request.SquadCreateRequest;
 
 @WebMvcTest(SquadController.class)
 class SquadControllerTest extends PresentationLayerTestSupport {

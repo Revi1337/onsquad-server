@@ -19,8 +19,8 @@ import revi1337.onsquad.common.dto.RestResponse;
 import revi1337.onsquad.common.presentation.support.AdaptivePageable;
 import revi1337.onsquad.squad_comment.application.SquadCommentCommandService;
 import revi1337.onsquad.squad_comment.application.SquadCommentQueryService;
+import revi1337.onsquad.squad_comment.application.request.CommentCreateRequest;
 import revi1337.onsquad.squad_comment.application.response.SquadCommentResponse;
-import revi1337.onsquad.squad_comment.presentation.request.CommentCreateRequest;
 
 @RestController
 @RequestMapping("/api")

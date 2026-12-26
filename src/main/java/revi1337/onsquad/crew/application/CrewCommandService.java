@@ -6,8 +6,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import revi1337.onsquad.crew.application.dto.CrewCreateDto;
-import revi1337.onsquad.crew.application.dto.CrewUpdateDto;
+import revi1337.onsquad.crew.application.request.CrewCreateRequest;
+import revi1337.onsquad.crew.application.request.CrewUpdateRequest;
 import revi1337.onsquad.crew.domain.CrewPolicy;
 import revi1337.onsquad.crew.domain.entity.Crew;
 import revi1337.onsquad.crew.domain.model.CrewCreateSpec;
@@ -30,7 +30,7 @@ public class CrewCommandService {
     private final CrewContextHandler crewContextHandler;
     private final ApplicationEventPublisher eventPublisher;
 
-    public Long newCrew(Long memberId, CrewCreateDto dto, String imageUrl) {
+    public Long newCrew(Long memberId, CrewCreateRequest dto, String imageUrl) {
         Member owner = memberAccessor.getById(memberId);
         crewAccessor.validateCrewNameIsDuplicate(dto.name());
         CrewCreateSpec spec = dto.toSpec(owner, imageUrl);
@@ -39,7 +39,7 @@ public class CrewCommandService {
         return crew.getId();
     }
 
-    public void updateCrew(Long memberId, Long crewId, CrewUpdateDto dto) {
+    public void updateCrew(Long memberId, Long crewId, CrewUpdateRequest dto) {
         Crew crew = crewAccessor.getById(crewId);
         CrewPolicy.ensureModifiable(crew, memberId);
         crew.update(dto.name(), dto.introduce(), dto.detail(), dto.kakaoLink());

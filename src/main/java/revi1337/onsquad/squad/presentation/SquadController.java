@@ -20,10 +20,10 @@ import revi1337.onsquad.common.dto.RestResponse;
 import revi1337.onsquad.common.presentation.support.AdaptivePageable;
 import revi1337.onsquad.squad.application.SquadCommandService;
 import revi1337.onsquad.squad.application.SquadQueryService;
+import revi1337.onsquad.squad.application.request.SquadCreateRequest;
 import revi1337.onsquad.squad.application.response.SquadResponse;
 import revi1337.onsquad.squad.application.response.SquadWithLeaderStateResponse;
 import revi1337.onsquad.squad.application.response.SquadWithStatesResponse;
-import revi1337.onsquad.squad.presentation.request.SquadCreateRequest;
 
 @RestController
 @RequestMapping("/api")

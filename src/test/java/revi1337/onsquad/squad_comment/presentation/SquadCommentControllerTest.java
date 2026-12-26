@@ -39,14 +39,14 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import revi1337.onsquad.common.PresentationLayerTestSupport;
 import revi1337.onsquad.common.dto.PageResponse;
-import revi1337.onsquad.member.application.dto.response.SimpleMemberResponse;
+import revi1337.onsquad.member.application.response.SimpleMemberResponse;
 import revi1337.onsquad.member.domain.vo.Mbti;
 import revi1337.onsquad.squad_comment.application.SquadCommentCommandService;
 import revi1337.onsquad.squad_comment.application.SquadCommentQueryService;
+import revi1337.onsquad.squad_comment.application.request.CommentCreateRequest;
 import revi1337.onsquad.squad_comment.application.response.SquadCommentResponse;
 import revi1337.onsquad.squad_comment.application.response.SquadCommentStates;
 import revi1337.onsquad.squad_comment.domain.SquadCommentPolicy;
-import revi1337.onsquad.squad_comment.presentation.request.CommentCreateRequest;
 
 @WebMvcTest(SquadCommentController.class)
 class SquadCommentControllerTest extends PresentationLayerTestSupport {

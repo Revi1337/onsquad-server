@@ -4,8 +4,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-import revi1337.onsquad.crew.application.dto.CrewCreateDto;
-import revi1337.onsquad.crew.application.dto.CrewUpdateDto;
+import revi1337.onsquad.crew.application.request.CrewCreateRequest;
+import revi1337.onsquad.crew.application.request.CrewUpdateRequest;
 import revi1337.onsquad.crew.infrastructure.CrewFileStorageManager;
 import revi1337.onsquad.infrastructure.aws.s3.event.FileDeleteEvent;
 
@@ -17,7 +17,7 @@ public class CrewCommandServiceFacade {
     private final CrewFileStorageManager fileStorageManager;
     private final ApplicationEventPublisher eventPublisher;
 
-    public void newCrew(Long memberId, CrewCreateDto dto, MultipartFile file) {
+    public void newCrew(Long memberId, CrewCreateRequest dto, MultipartFile file) {
         if (file == null || file.isEmpty()) {
             crewCommandService.newCrew(memberId, dto, null);
             return;
@@ -34,7 +34,7 @@ public class CrewCommandServiceFacade {
         }
     }
 
-    public void updateCrew(Long memberId, Long crewId, CrewUpdateDto dto) {
+    public void updateCrew(Long memberId, Long crewId, CrewUpdateRequest dto) {
         crewCommandService.updateCrew(memberId, crewId, dto);
     }
 

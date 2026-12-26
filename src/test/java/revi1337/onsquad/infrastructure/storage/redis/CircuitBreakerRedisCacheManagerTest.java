@@ -28,7 +28,7 @@ import org.springframework.test.context.ContextConfiguration;
 import revi1337.onsquad.announce.application.AnnounceCacheEvictor;
 import revi1337.onsquad.announce.application.AnnounceCacheEvictorFactory;
 import revi1337.onsquad.announce.application.AnnounceCacheService;
-import revi1337.onsquad.announce.application.dto.response.AnnounceResponse;
+import revi1337.onsquad.announce.application.response.AnnounceResponse;
 import revi1337.onsquad.announce.domain.entity.Announce;
 import revi1337.onsquad.announce.domain.repository.AnnounceQueryDslRepository;
 import revi1337.onsquad.announce.domain.repository.AnnounceRepository;

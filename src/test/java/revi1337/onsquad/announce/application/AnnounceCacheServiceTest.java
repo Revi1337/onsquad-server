@@ -1,6 +1,6 @@
 package revi1337.onsquad.announce.application;
 
-import revi1337.onsquad.member.application.dto.response.SimpleMemberResponse;
+import revi1337.onsquad.member.application.response.SimpleMemberResponse;
 import revi1337.onsquad.crew_member.domain.repository.CrewMemberJpaRepository;
 import revi1337.onsquad.crew_member.domain.entity.CrewMemberFactory;
 import java.time.LocalDateTime;
@@ -22,7 +22,7 @@ import org.springframework.boot.test.mock.mockito.SpyBean;
 import org.springframework.data.redis.core.RedisCallback;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.test.context.ContextConfiguration;
-import revi1337.onsquad.announce.application.dto.response.AnnounceResponse;
+import revi1337.onsquad.announce.application.response.AnnounceResponse;
 import revi1337.onsquad.announce.domain.entity.Announce;
 import revi1337.onsquad.announce.domain.repository.AnnounceQueryDslRepository;
 import revi1337.onsquad.announce.domain.repository.AnnounceRepository;

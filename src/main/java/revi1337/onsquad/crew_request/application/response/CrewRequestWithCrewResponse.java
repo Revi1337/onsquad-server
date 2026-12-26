@@ -1,7 +1,7 @@
 package revi1337.onsquad.crew_request.application.response;
 
 import java.time.LocalDateTime;
-import revi1337.onsquad.crew.application.dto.response.SimpleCrewResponse;
+import revi1337.onsquad.crew.application.response.SimpleCrewResponse;
 import revi1337.onsquad.crew_request.domain.entity.CrewRequest;
 
 public record CrewRequestWithCrewResponse(

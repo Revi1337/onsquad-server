@@ -19,6 +19,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import revi1337.onsquad.auth.token.application.TokenReissueService;
+import revi1337.onsquad.auth.token.application.request.ReissueRequest;
 import revi1337.onsquad.auth.token.domain.model.JsonWebToken;
 import revi1337.onsquad.common.PresentationLayerTestSupport;
 

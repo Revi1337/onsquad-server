@@ -6,8 +6,8 @@ import org.springframework.stereotype.Service;
 import revi1337.onsquad.auth.token.domain.model.ClaimsParser;
 import revi1337.onsquad.auth.token.domain.model.JsonWebToken;
 import revi1337.onsquad.member.application.MemberAccessor;
-import revi1337.onsquad.member.application.dto.MemberSummary;
 import revi1337.onsquad.member.domain.entity.Member;
+import revi1337.onsquad.member.domain.model.MemberSummary;
 
 @Service
 @RequiredArgsConstructor

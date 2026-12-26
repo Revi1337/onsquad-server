@@ -24,6 +24,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import revi1337.onsquad.auth.verification.application.VerificationMailService;
+import revi1337.onsquad.auth.verification.application.request.EmailVerifyRequest;
 import revi1337.onsquad.common.PresentationLayerTestSupport;
 
 @WebMvcTest(EmailVerificationCodeController.class)

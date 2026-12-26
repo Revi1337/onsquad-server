@@ -35,12 +35,12 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import revi1337.onsquad.common.PresentationLayerTestSupport;
 import revi1337.onsquad.common.dto.PageResponse;
-import revi1337.onsquad.crew.application.dto.response.SimpleCrewResponse;
+import revi1337.onsquad.crew.application.response.SimpleCrewResponse;
 import revi1337.onsquad.crew_request.application.CrewRequestCommandService;
 import revi1337.onsquad.crew_request.application.CrewRequestQueryService;
 import revi1337.onsquad.crew_request.application.response.CrewRequestResponse;
 import revi1337.onsquad.crew_request.application.response.CrewRequestWithCrewResponse;
-import revi1337.onsquad.member.application.dto.response.SimpleMemberResponse;
+import revi1337.onsquad.member.application.response.SimpleMemberResponse;
 import revi1337.onsquad.member.domain.vo.Mbti;
 
 @WebMvcTest(CrewRequestController.class)

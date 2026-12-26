@@ -36,17 +36,15 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import revi1337.onsquad.announce.application.AnnounceCommandService;
 import revi1337.onsquad.announce.application.AnnounceQueryService;
-import revi1337.onsquad.announce.application.dto.AnnounceCreateDto;
-import revi1337.onsquad.announce.application.dto.AnnounceUpdateDto;
-import revi1337.onsquad.announce.application.dto.response.AnnounceResponse;
-import revi1337.onsquad.announce.application.dto.response.AnnounceStates;
-import revi1337.onsquad.announce.application.dto.response.AnnounceWithPinAndModifyStateResponse;
-import revi1337.onsquad.announce.application.dto.response.AnnouncesWithWriteStateResponse;
-import revi1337.onsquad.announce.presentation.request.AnnounceCreateRequest;
-import revi1337.onsquad.announce.presentation.request.AnnounceUpdateRequest;
+import revi1337.onsquad.announce.application.request.AnnounceCreateRequest;
+import revi1337.onsquad.announce.application.request.AnnounceUpdateRequest;
+import revi1337.onsquad.announce.application.response.AnnounceResponse;
+import revi1337.onsquad.announce.application.response.AnnounceStates;
+import revi1337.onsquad.announce.application.response.AnnounceWithPinAndModifyStateResponse;
+import revi1337.onsquad.announce.application.response.AnnouncesWithWriteStateResponse;
 import revi1337.onsquad.common.PresentationLayerTestSupport;
 import revi1337.onsquad.crew_member.domain.CrewRole;
-import revi1337.onsquad.member.application.dto.response.SimpleMemberResponse;
+import revi1337.onsquad.member.application.response.SimpleMemberResponse;
 import revi1337.onsquad.member.domain.vo.Mbti;
 
 @WebMvcTest(AnnounceController.class)
@@ -67,7 +65,7 @@ class AnnounceControllerTest extends PresentationLayerTestSupport {
         void success() throws Exception {
             Long crewId = 1L;
             AnnounceCreateRequest request = new AnnounceCreateRequest("announce-title", "announce-content");
-            doNothing().when(announceCommandService).newAnnounce(anyLong(), eq(crewId), any(AnnounceCreateDto.class));
+            doNothing().when(announceCommandService).newAnnounce(anyLong(), eq(crewId), any(AnnounceCreateRequest.class));
 
             mockMvc.perform(post("/api/crews/{crewId}/announces", crewId)
                             .header(AUTHORIZATION_HEADER_KEY, AUTHORIZATION_HEADER_VALUE)
@@ -206,7 +204,7 @@ class AnnounceControllerTest extends PresentationLayerTestSupport {
             Long crewId = 1L;
             Long announceId = 1L;
             AnnounceUpdateRequest request = new AnnounceUpdateRequest("changed-announce-title", "changed-announce-content");
-            doNothing().when(announceCommandService).updateAnnounce(anyLong(), eq(crewId), eq(announceId), any(AnnounceUpdateDto.class));
+            doNothing().when(announceCommandService).updateAnnounce(anyLong(), eq(crewId), eq(announceId), any(AnnounceUpdateRequest.class));
 
             mockMvc.perform(put("/api/crews/{crewId}/announces/{announceId}", crewId, announceId)
                             .header(AUTHORIZATION_HEADER_KEY, AUTHORIZATION_HEADER_VALUE)

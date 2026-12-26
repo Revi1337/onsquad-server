@@ -10,7 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.ReflectionUtils;
 import revi1337.onsquad.common.ApplicationLayerTestSupport;
 import revi1337.onsquad.crew.application.CrewCommandService;
-import revi1337.onsquad.crew.application.dto.CrewCreateDto;
+import revi1337.onsquad.crew.application.request.CrewCreateRequest;
 
 class HistoryRecorderFactoryTest extends ApplicationLayerTestSupport {
 
@@ -21,7 +21,7 @@ class HistoryRecorderFactoryTest extends ApplicationLayerTestSupport {
     @DisplayName("지원 대상(Class, Method)이 주어지면, 등록된 전략 목록에서 일치하는 HistoryRecorder를 반환한다")
     void findSuccess() {
         Class<CrewCommandService> clazz = CrewCommandService.class;
-        Method method = ReflectionUtils.findMethod(clazz, "newCrew", Long.class, CrewCreateDto.class, String.class);
+        Method method = ReflectionUtils.findMethod(clazz, "newCrew", Long.class, CrewCreateRequest.class, String.class);
 
         Optional<HistoryRecorder> historyRecorder = historyRecorderFactory.find(clazz, method);
 
